@@ -4,8 +4,6 @@ description: "My first post — why I'm starting this blog and what to expect."
 pubDate: '2026-07-11'
 ---
 
-import { SOCIALS } from '../../consts'
-
 Every program a developer writes starts with two words, so it feels right to
 start this blog the same way.
 
@@ -47,8 +45,3 @@ public class Main {
 
 That one line — `System.out.println` — is where a lot of us started. This blog
 is where the next part goes.
-
----
-
-Thanks for reading. You can find me on <a href={SOCIALS.github}>GitHub</a> and{' '}
-<a href={SOCIALS.x}>X</a> — come say hi.

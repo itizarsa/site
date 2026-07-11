@@ -1,0 +1,12 @@
+---
+// Sign-off rendered after every article body (via ArticleLayout), so the
+// social handles live in one place (consts.ts) and no post repeats them.
+import { SOCIALS } from '../../consts'
+---
+
+<hr />
+<p>
+  Thanks for reading. You can find me on <a href={SOCIALS.github}>GitHub</a> and{
+    ' '
+  }<a href={SOCIALS.x}>X</a> — come say hi.
+</p>

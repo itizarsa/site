@@ -5,6 +5,7 @@ import RootLayout from './RootLayout.astro'
 import Container from '../components/Container.astro'
 import { formatDate } from '../utils'
 import Prose from '../components/Prose.astro'
+import PostFooter from '../components/articles/PostFooter.astro'
 
 type Props = CollectionEntry<'article'>['data'] & { id: string }
 
@@ -39,6 +40,7 @@ const { title, pubDate, heroImage, description, socialImage } = Astro.props
           </header>
           <Prose class="mt-8" data-mdx-content>
             <slot />
+            <PostFooter />
           </Prose>
         </article>
       </div>

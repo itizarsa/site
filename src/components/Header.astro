@@ -4,7 +4,6 @@ import AvatarContainer from './header/AvatarContainer.astro'
 import Avatar from './header/Avatar.astro'
 import MobileNavigation from './header/MobileNavigation.astro'
 import DesktopNavigation from './header/DesktopNavigation.astro'
-import ThemeToggle from './header/ThemeToggle.astro'
 
 type Props = { isHomePage?: boolean }
 
@@ -83,11 +82,7 @@ const { isHomePage = false } = Astro.props
           <MobileNavigation class="pointer-events-auto md:hidden" />
           <DesktopNavigation class="pointer-events-auto hidden md:block" />
         </div>
-        <div class="flex justify-end md:flex-1">
-          <div class="pointer-events-auto">
-            <ThemeToggle />
-          </div>
-        </div>
+        <div class="flex justify-end md:flex-1"></div>
       </div>
     </Container>
   </div>

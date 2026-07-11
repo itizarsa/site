@@ -1,81 +1,65 @@
-# Alexander Keliris' Blog
+# arshath.me
+
+My personal site and blog — [arshath.me](https://arshath.me).
+
+Built with [Astro](https://astro.build), styled with [Tailwind CSS](https://tailwindcss.com),
+articles in Markdown/MDX with [Shiki](https://shiki.style) syntax highlighting.
+
+## Credits
+
+This site is a fork of [Rigellute/blog](https://github.com/Rigellute/blog) by
+[Alexander Keliris](https://keliris.dev). The original theme has been
+personalized (content, identity, projects, and a dark-only theme); the design
+and structure are his.
 
 ## Dev
 
 Install deps:
 
 ```bash
-
 npm install
-
 ```
 
-Next, create a `.env.local` file in the root of your project:
-
-```sh
-
-cp .env.example .env.local
-
-```
-
-Next, run the development server:
+Create a local env file (only `PUBLIC_EMAIL` is used — it powers the about-page
+mailto link at build time):
 
 ```bash
-
-npm run dev
-
+cp .env.example .env.local
 ```
 
-Finally, open [[http://localhost:3000](http://localhost:3000)](<http://localhost:3000](http://localhost:3000)>) in your browser to view the website.
+Run the dev server:
+
+```bash
+npm run dev
+```
+
+Then open [http://localhost:4321](http://localhost:4321).
+
+## Build
+
+```bash
+npm run build   # runs `astro check` then `astro build` → ./dist
+```
+
+## Deploy
+
+Deployed as a static site on **Cloudflare Pages**:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable: `PUBLIC_EMAIL`
 
 ## Tech
 
-- [Tailwind CSS](<[https://tailwindcss.com/docs](https://tailwindcss.com/docs)>)
-
-- [Next.js](<[https://nextjs.org/docs](https://nextjs.org/docs)>)
-
-- [Headless UI](<[https://headlessui.dev](https://headlessui.dev)>)
-
-- [MDX](<[https://mdxjs.com](https://mdxjs.com)>)
-
-## Lute Search
-
-For local dev, spin up the MeiliSearch server:
-
-```sh
-
-docker compose up -d
-
-```
-
-To load search engine, use the [lute-spreadsheet-to-meilisearch](<[https://github.com/Rigellute/lute-spreadsheet-to-meilisearch](https://github.com/Rigellute/lute-spreadsheet-to-meilisearch)>) repo.
-
-Add the following to your `.env`:
-
-```
-
-MEILISEARCH_API_KEY=test
-
-MEILISEARCH_HOST=[http://localhost:7700](http://localhost:7700)
-
-LUTE_MUSIC_URL=[https://www.lutemusic.org/spreadsheet.xlsx](https://www.lutemusic.org/spreadsheet.xlsx)
-
-```
-
-Run:
-
-```sh
-
-cargo run --release
-
-```
+- [Astro](https://astro.build)
+- [Tailwind CSS](https://tailwindcss.com)
+- [MDX](https://mdxjs.com)
+- [Shiki](https://shiki.style)
 
 ## Updating syntax highlighting
 
-Probably won't be needed, but I wrote a script to help me quickly test different shiki themes.
+I use a script to quickly test different Shiki themes.
 
-- Find a vscode theme in `.json` e.g. [Night Owl](<[https://github.com/sdras/night-owl-vscode-theme/blob/main/themes/Night%20Owl-color-theme.json](https://github.com/sdras/night-owl-vscode-theme/blob/main/themes/Night%20Owl-color-theme.json)>).
-
-- Paste into the theme file: `pbpaste > syntax-theme.json`
-
-- Run the script to set the background to a darker color to match the site's theme: `node scripts/syntax-theme.mjs`.
+- Find a VS Code theme in `.json` form (e.g. [Night Owl](https://github.com/sdras/night-owl-vscode-theme/blob/main/themes/Night%20Owl-color-theme.json)).
+- Paste it into the theme file: `pbpaste > syntax-theme.json`
+- Run the script to darken the background to match the site: `node scripts/syntax-theme.mjs`

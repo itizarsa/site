@@ -4,3 +4,12 @@
 export const SITE_TITLE = 'Arshath — Software Engineer'
 export const SITE_DESCRIPTION =
   "I'm Arshath, a Senior Backend Engineer based in Chennai, India. I love learning and knowing a little about a lot of things."
+
+// Social profiles — the single source of truth. Referenced by the home hero,
+// the about page, and article bodies (via MDX import), so a handle only ever
+// changes here.
+export const SOCIALS = {
+  x: 'https://x.com/itizarsa',
+  github: 'https://github.com/itizarsa',
+  linkedin: 'https://www.linkedin.com/in/itizarsa',
+}

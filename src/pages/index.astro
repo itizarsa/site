@@ -5,6 +5,7 @@ import RootLayout from '../layouts/RootLayout.astro'
 import Resume from '../components/home/Resume.astro'
 import Article from '../components/home/Article.astro'
 import { getCollection } from 'astro:content'
+import { SOCIALS } from '../consts'
 
 const articles = (await getCollection('article'))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
@@ -31,18 +32,14 @@ const articles = (await getCollection('article'))
         curious, happiest when I’m learning a little about a lot.
       </p>
       <div class="mt-6 flex gap-6">
+        <SocialLink href={SOCIALS.x} aria-label="Follow on X" icon={'x'} />
         <SocialLink
-          href="https://x.com/itizarsa"
-          aria-label="Follow on X"
-          icon={'x'}
-        />
-        <SocialLink
-          href="https://github.com/itizarsa"
+          href={SOCIALS.github}
           aria-label="Follow on GitHub"
           icon={'github'}
         />
         <SocialLink
-          href="https://www.linkedin.com/in/itizarsa"
+          href={SOCIALS.linkedin}
           aria-label="Follow on LinkedIn"
           icon={'linkedin'}
         />

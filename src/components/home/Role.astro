@@ -32,7 +32,7 @@ const endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
     <Image
       src={role.logo}
       alt="Brand logo"
-      class="h-7 w-7 rounded-full"
+      class="h-10 w-10 rounded-full object-cover"
       style={role.iconStyle}
     />
   </div>
@@ -44,12 +44,12 @@ const endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
       {role.company}
     </dd>
     <dt class="sr-only">Role</dt>
-    <dd class="text-xs text-zinc-500 dark:text-zinc-400">
+    <dd class="flex-1 text-xs text-zinc-500 dark:text-zinc-400">
       {role.title}
     </dd>
     <dt class="sr-only">Date</dt>
     <dd
-      class="ml-auto text-xs text-zinc-500 dark:text-zinc-400"
+      class="flex-none self-start whitespace-nowrap pl-2 text-xs text-zinc-500 dark:text-zinc-400"
       aria-label={`${startLabel} until ${endLabel}`}
     >
       <time datetime={startDate}>{startLabel}</time>{' '}

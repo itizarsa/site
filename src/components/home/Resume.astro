@@ -1,0 +1,52 @@
+---
+import logoFynxt from '../../images/logos/fynxt.svg'
+import logoEmitrr from '../../images/logos/emitrr.svg'
+import logoSuperfans from '../../images/logos/superfans.svg'
+import logoSpritle from '../../images/logos/spritle.svg'
+import BriefcaseIcon from '../icons/Briefcase.astro'
+import Role, { type Role as RoleType } from './Role.astro'
+
+const resume: RoleType[] = [
+  {
+    company: 'FYNXT',
+    title: 'Senior Software Engineer',
+    logo: logoFynxt,
+    start: '2025',
+    end: {
+      label: 'Present',
+      dateTime: new Date().getFullYear().toString(),
+    },
+  },
+  {
+    company: 'Emitrr',
+    title: 'Senior Software Engineer',
+    logo: logoEmitrr,
+    start: '2024',
+    end: '2025',
+  },
+  {
+    company: 'Superfans.io',
+    title: 'Senior Software Development Engineer',
+    logo: logoSuperfans,
+    start: '2021',
+    end: '2024',
+  },
+  {
+    company: 'Spritle Software',
+    title: 'Software Engineer',
+    logo: logoSpritle,
+    start: '2020',
+    end: '2021',
+  },
+]
+---
+
+<div class="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
+  <h2 class="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+    <BriefcaseIcon class="h-6 w-6 flex-none" />
+    <span class="ml-3">Work</span>
+  </h2>
+  <ol class="mt-6 space-y-4">
+    {resume.map((role) => <Role role={role} />)}
+  </ol>
+</div>

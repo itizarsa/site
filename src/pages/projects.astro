@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets'
+import Card from '../components/card/Card.astro'
+import CardLink from '../components/card/Link.astro'
+import CardDescription from '../components/card/Desc.astro'
+import SimpleLayout from '../layouts/SimpleLayout.astro'
+import RootLayout from '../layouts/RootLayout.astro'
+import logoTicTacToe from '../images/logos/tic-tac-toe.svg'
+import BaseHead from '../components/BaseHead.astro'
+import LinkIcon from '../components/icons/Link.astro'
+
+const projects = [
+  {
+    name: 'Tic Tac Toe',
+    description: 'Pure and simple — Tic Tac Toe with JavaScript.',
+    link: { href: 'https://ttt.arshath.me/', label: 'ttt.arshath.me' },
+    logo: logoTicTacToe,
+  },
+]
+---
+
+<RootLayout>
+  <BaseHead
+    slot="head"
+    title="Projects - Arshath"
+    description="Things I've built."
+  />
+  <SimpleLayout
+    title="Things I've built"
+    intro="A small project I built while learning."
+  >
+    <ul
+      role="list"
+      class="grid grid-cols-1 gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {
+        projects.map((project) => (
+          <Card as="li">
+            <div class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+              <Image
+                loading="eager"
+                src={project.logo}
+                alt={project.name}
+                class="h-8 w-8"
+              />
+            </div>
+            <h2 class="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
+              <CardLink href={project.link.href}>{project.name}</CardLink>
+            </h2>
+            <CardDescription>{project.description}</CardDescription>
+            <p class="relative z-10 mt-6 flex text-sm font-medium text-zinc-400 transition group-hover:text-teal-500 dark:text-zinc-200">
+              <LinkIcon class="h-6 w-6 flex-none" />
+              <span class="ml-2">{project.link.label}</span>
+            </p>
+          </Card>
+        ))
+      }
+    </ul>
+  </SimpleLayout>
+</RootLayout>

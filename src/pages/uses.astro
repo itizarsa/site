@@ -1,0 +1,97 @@
+---
+import ToolsSection from '../components/uses/ToolsSection.astro'
+import Tool from '../components/uses/Tool.astro'
+import SimpleLayout from '../layouts/SimpleLayout.astro'
+import RootLayout from '../layouts/RootLayout.astro'
+import BaseHead from '../components/BaseHead.astro'
+---
+
+<RootLayout>
+  <BaseHead
+    slot="head"
+    title="Uses - Arshath"
+    description="The languages, tools, and infrastructure I build with."
+  />
+  <SimpleLayout
+    title="The languages, tools, and infrastructure I build with."
+    intro="A running list of the tech I reach for as a backend engineer — the languages I write, the infrastructure I lean on, and the tools I keep open all day."
+  >
+    <div class="space-y-20">
+      <ToolsSection title="Programming Languages">
+        <Tool title="Java">
+          My main language on the backend — the JVM and its ecosystem are where
+          I spend most of my day.
+        </Tool>
+        <Tool title="JavaScript">
+          The language I keep coming back to for quick tooling and anything on
+          the web.
+        </Tool>
+        <Tool title="TypeScript">
+          JavaScript with a type system I trust — my default for any Node
+          service.
+        </Tool>
+      </ToolsSection>
+      <ToolsSection title="Backend & Infrastructure">
+        <Tool title="Spring Boot">
+          My go-to framework for building robust Java backends and APIs.
+        </Tool>
+        <Tool title="Express">
+          Minimal and battle-tested — what I reach for when I want a Node
+          service up fast.
+        </Tool>
+        <Tool title="Fastify">
+          When an Express-style API needs more speed, Fastify is the upgrade.
+        </Tool>
+        <Tool title="NestJS">
+          Structure and strong opinions for larger TypeScript backends.
+        </Tool>
+        <Tool title="PostgreSQL">
+          My default relational database — reliable, capable, and it just works.
+        </Tool>
+        <Tool title="Firebase">
+          Handy for auth and realtime data when I need to move quickly.
+        </Tool>
+        <Tool title="Kafka">
+          The backbone for event-driven services and streaming data between
+          systems.
+        </Tool>
+        <Tool title="Redis">
+          In-memory speed for caching, queues, and anything that has to be fast.
+        </Tool>
+        <Tool title="AWS">
+          Where most of what I build gets deployed and run.
+        </Tool>
+        <Tool title="Azure">
+          The other cloud I work across, depending on the project.
+        </Tool>
+        <Tool title="Docker">
+          Everything runs in containers — consistent from my laptop to
+          production.
+        </Tool>
+        <Tool title="Kubernetes">
+          Orchestrating those containers once they need to scale.
+        </Tool>
+      </ToolsSection>
+      <ToolsSection title="Workstation">
+        <Tool title="MacBook Air">
+          Light, silent, and surprisingly capable — my daily driver for
+          everything.
+        </Tool>
+      </ToolsSection>
+      <ToolsSection title="Dev Tools">
+        <Tool title="VS Code">
+          My primary editor — fast, extensible, and familiar.
+        </Tool>
+        <Tool title="Ghostty">
+          A fast, modern terminal emulator that stays out of my way.
+        </Tool>
+        <Tool title="Orca IDE">
+          My AI-assisted coding environment for agent-driven development.
+        </Tool>
+        <Tool title="Dataflare">
+          A clean, native database client for poking at Postgres and friends.
+        </Tool>
+      </ToolsSection>
+    </div>
+  </SimpleLayout>
+</RootLayout>

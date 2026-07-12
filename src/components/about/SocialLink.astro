@@ -17,11 +17,16 @@ type Props = HTMLAttributes<'li'> & { icon: keyof typeof icons; href: string }
 const { class: className, href, icon } = Astro.props
 
 const Icon = icons[icon]
+
+// External profiles open in a new tab; the mailto link stays in place.
+const external = !href.startsWith('mailto:')
 ---
 
 <li class:list={[className, 'flex']}>
   <a
     href={href}
+    target={external ? '_blank' : undefined}
+    rel={external ? 'noopener noreferrer' : undefined}
     class="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
   >
     <Icon

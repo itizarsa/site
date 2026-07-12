@@ -8,6 +8,7 @@ export const SITE_DESCRIPTION =
 // Brand + identity constants, referenced by <BaseHead> for SEO/social meta,
 // the RSS feed, the web app manifest, and the generated OG cards.
 export const SITE_URL = 'https://arshath.me'
+export const EMAIL = 'itizarsa@gmail.com'
 export const SITE_NAME = 'Arshath'
 export const AUTHOR = 'Arshath'
 export const AUTHOR_ROLE = 'Software Engineer'

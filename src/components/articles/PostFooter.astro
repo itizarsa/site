@@ -1,12 +1,9 @@
 ---
-// Sign-off rendered after every article body (via ArticleLayout), so the
-// social handles live in one place (consts.ts) and no post repeats them.
-import { SOCIALS } from '../../consts'
+// Sign-off rendered after every article body (via ArticleLayout). Points to
+// the about page, which is the single place listing every way to reach me.
 ---
 
 <hr />
 <p>
-  Thanks for reading. You can find me on <a href={SOCIALS.github}>GitHub</a> and{
-    ' '
-  }<a href={SOCIALS.x}>X</a> — come say hi.
+  Thanks for reading — get in touch via my <a href="/about">about page</a>.
 </p>

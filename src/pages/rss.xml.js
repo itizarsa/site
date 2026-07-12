@@ -26,10 +26,10 @@ export async function GET(context) {
       `<webfeeds:accentColor>5eead4</webfeeds:accentColor>`,
     ].join(''),
     items: posts.map((post) => {
-      const image = `${site}og/${post.slug}.png`
+      const image = `${site}og/${post.id}.png`
       return {
         ...post.data,
-        link: `/articles/${post.slug}/`,
+        link: `/articles/${post.id}/`,
         // Per-item artwork so feed displays show the article's preview image.
         enclosure: { url: image, type: 'image/png', length: 0 },
         customData: `<media:content medium="image" url="${image}" />`,

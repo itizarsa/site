@@ -9,7 +9,7 @@ import { AUTHOR, AUTHOR_ROLE } from '../../consts'
 export async function getStaticPaths() {
   const posts = await getCollection('article')
   return posts.map((post) => ({
-    params: { slug: post.slug },
+    params: { slug: post.id },
     props: { title: post.data.title },
   }))
 }

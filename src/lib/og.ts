@@ -145,7 +145,7 @@ function tree({ eyebrow, title, subtitle, tagline }: OgCard) {
   }
 }
 
-export async function renderOg(card: OgCard): Promise<Buffer> {
+export async function renderOg(card: OgCard): Promise<Uint8Array<ArrayBuffer>> {
   const svg = await satori(tree(card) as Parameters<typeof satori>[0], {
     width: 1200,
     height: 630,
@@ -154,9 +154,15 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
       { name: 'Atkinson', data: bold, weight: 700, style: 'normal' },
     ],
   })
-  return Buffer.from(
-    new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng(),
-  )
+  const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } })
+    .render()
+    .asPng()
+  // Copy into a fresh ArrayBuffer-backed Uint8Array so the type is
+  // Uint8Array<ArrayBuffer> — what the Response BodyInit type requires under
+  // TypeScript's newer generic Buffer/Uint8Array definitions.
+  const body = new Uint8Array(png.byteLength)
+  body.set(png)
+  return body
 }
 
 // The default card used by every non-article page.

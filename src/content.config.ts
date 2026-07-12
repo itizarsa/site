@@ -1,6 +1,9 @@
 import { defineCollection, z } from 'astro:content'
+import { glob } from 'astro/loaders'
 
 const article = defineCollection({
+  // Content Layer API (Astro 6+): collections load through an explicit loader.
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/article' }),
   // Type-check frontmatter using a schema
   schema: ({ image }) =>
     z.object({

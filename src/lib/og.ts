@@ -164,6 +164,6 @@ export function defaultOg(): OgCard {
   return {
     title: AUTHOR,
     subtitle: AUTHOR_ROLE,
-    tagline: 'Software engineer · lover of learning · Chennai, India',
+    tagline: 'Lover of learning · Chennai, India',
   }
 }

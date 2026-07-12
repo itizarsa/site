@@ -7,17 +7,23 @@ import { formatDate } from '../utils'
 import Prose from '../components/Prose.astro'
 import PostFooter from '../components/articles/PostFooter.astro'
 
-type Props = CollectionEntry<'article'>['data'] & { id: string }
+type Props = CollectionEntry<'article'>['data'] & { id: string; slug: string }
 
-const { title, pubDate, heroImage, description, socialImage } = Astro.props
+const { title, pubDate, description, socialImage, slug } = Astro.props
+
+// Prefer an explicit socialImage from frontmatter; otherwise fall back to the
+// auto-generated per-article OG card at /og/<slug>.png.
+const ogImage = socialImage?.src ?? `/og/${slug}.png`
 ---
 
 <RootLayout>
   <BaseHead
     slot="head"
-    title={title}
+    title={`${title} — Arshath`}
     description={description}
-    image={socialImage?.src || heroImage?.src}
+    image={ogImage}
+    imageAlt={`${title} — an article by Arshath`}
+    type="article"
   />
   <Container class="mt-16 lg:mt-32">
     <div class="xl:relative">

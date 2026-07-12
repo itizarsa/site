@@ -2,21 +2,67 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css'
+import {
+  SITE_NAME,
+  SITE_LOCALE,
+  TWITTER_HANDLE,
+  THEME_COLOR,
+  AUTHOR,
+  AUTHOR_ROLE,
+  SOCIALS,
+} from '../consts'
 
 interface Props {
   title: string
   description: string
   image?: string
+  imageAlt?: string
+  type?: 'website' | 'article'
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 
-const { title, description, image = '/og-default.png' } = Astro.props
+const {
+  title,
+  description,
+  image = '/og-default.png',
+  imageAlt = `${AUTHOR} — ${AUTHOR_ROLE}`,
+  type = 'website',
+} = Astro.props
+
+// Absolute URLs are required for og:image and JSON-LD to resolve on crawlers.
+const imageURL = new URL(image, Astro.site).href
+
+// JSON-LD: describe the person on the home page and the article elsewhere so
+// search engines can surface rich results.
+const jsonLd =
+  type === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description,
+        image: imageURL,
+        url: canonicalURL.href,
+        author: { '@type': 'Person', name: AUTHOR, url: Astro.site?.href },
+        publisher: { '@type': 'Person', name: AUTHOR },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: AUTHOR,
+        jobTitle: AUTHOR_ROLE,
+        url: Astro.site?.href,
+        image: imageURL,
+        description,
+        sameAs: [SOCIALS.x, SOCIALS.github, SOCIALS.linkedin],
+      }
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content={THEME_COLOR} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link
   rel="icon"
@@ -25,10 +71,17 @@ const { title, description, image = '/og-default.png' } = Astro.props
   sizes="16x16 32x32 48x48"
 />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="generator" content={Astro.generator} />
 
-<!-- Sitemap -->
+<!-- Sitemap + RSS discovery (lets feed readers auto-detect the feed) -->
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${SITE_NAME} — RSS Feed`}
+  href={new URL('/rss.xml', Astro.site)}
+/>
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -39,15 +92,30 @@ const { title, description, image = '/og-default.png' } = Astro.props
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={SITE_LOCALE} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content={TWITTER_HANDLE} />
+<meta name="twitter:creator" content={TWITTER_HANDLE} />
+<meta name="twitter:url" content={Astro.url} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- Structured data -->
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(jsonLd)}
+  is:inline
+/>

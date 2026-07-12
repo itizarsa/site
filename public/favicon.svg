@@ -5,8 +5,8 @@
       <stop offset="100%" stop-color="#00ffc4"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="#18181b"/>
-  <text x="50%" y="50%" dy="0.02em" text-anchor="middle" dominant-baseline="central"
-        font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="340"
-        fill="url(#g)">A</text>
+  <rect width="512" height="512" rx="112" fill="url(#g)"/>
+  <path d="M150 402 L256 118 L362 402 M198 322 L314 322"
+        fill="none" stroke="#0b0f12" stroke-width="54"
+        stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

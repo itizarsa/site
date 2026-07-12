@@ -1,0 +1,27 @@
+{
+  "name": "Arshath — Software Engineer",
+  "short_name": "Arshath",
+  "description": "I'm Arshath, a software engineer based in Chennai, India. I love learning and knowing a little about a lot of things.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#18181b",
+  "theme_color": "#5eead4",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

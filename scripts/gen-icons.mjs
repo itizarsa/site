@@ -1,11 +1,12 @@
-// One-off asset generator: rasterizes the brand SVGs (from .wayfinder/assets)
-// into the favicon / apple-touch-icon / default OG image the site ships.
+// One-off asset generator: rasterizes the brand favicon (public/favicon.svg)
+// into the .ico, apple-touch-icon, and PWA manifest icons the site ships.
+// The OG share cards are generated at build time by the /og-*.png endpoints,
+// so they are intentionally NOT produced here.
 // Run with: node scripts/gen-icons.mjs
 import sharp from 'sharp'
-import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 
-const faviconSvg = readFileSync('.wayfinder/assets/favicon.svg')
-const ogSvg = readFileSync('.wayfinder/assets/og-card.svg')
+const faviconSvg = readFileSync('public/favicon.svg')
 
 // Multi-size PNGs from the "A" monogram.
 const png = (size) =>
@@ -39,16 +40,11 @@ const icoFrames = await Promise.all(
 )
 writeFileSync('public/favicon.ico', pngToIco(icoFrames))
 
-// Crisp SVG favicon for modern browsers + 180px apple touch icon.
-copyFileSync('.wayfinder/assets/favicon.svg', 'public/favicon.svg')
+// 180px apple touch icon + 192/512 PWA manifest icons.
 writeFileSync('public/apple-touch-icon.png', await png(180))
-
-// Default social/OG share card.
-await sharp(ogSvg, { density: 144 })
-  .resize(1200, 630)
-  .png()
-  .toFile('public/og-default.png')
+writeFileSync('public/icon-192.png', await png(192))
+writeFileSync('public/icon-512.png', await png(512))
 
 console.log(
-  'Generated favicon.ico, favicon.svg, apple-touch-icon.png, og-default.png',
+  'Generated favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png',
 )

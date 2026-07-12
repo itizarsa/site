@@ -6,6 +6,7 @@ import Container from '../components/Container.astro'
 import { formatDate } from '../utils'
 import Prose from '../components/Prose.astro'
 import PostFooter from '../components/articles/PostFooter.astro'
+import { ASSET_VERSION } from '../lib/asset-version'
 
 type Props = CollectionEntry<'article'>['data'] & { id: string; slug: string }
 
@@ -13,7 +14,7 @@ const { title, pubDate, description, socialImage, slug } = Astro.props
 
 // Prefer an explicit socialImage from frontmatter; otherwise fall back to the
 // auto-generated per-article OG card at /og/<slug>.png.
-const ogImage = socialImage?.src ?? `/og/${slug}.png`
+const ogImage = socialImage?.src ?? `/og/${slug}.png?v=${ASSET_VERSION}`
 ---
 
 <RootLayout>

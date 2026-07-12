@@ -1,6 +1,6 @@
 ---
 title: 'Hello, world!'
-description: "My first post — why I'm starting this blog and what to expect."
+description: "My first post — why I'm starting this blog, what I'll write about (backend systems, distributed systems, and the things I learn), and what to expect."
 pubDate: '2026-07-11'
 ---
 

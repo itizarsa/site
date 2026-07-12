@@ -11,6 +11,10 @@ import {
   AUTHOR_ROLE,
   SOCIALS,
 } from '../consts'
+import { ASSET_VERSION } from '../lib/asset-version'
+
+// Cache-busting suffix for our branded / generated assets (see asset-version).
+const v = `?v=${ASSET_VERSION}`
 
 interface Props {
   title: string
@@ -25,7 +29,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site)
 const {
   title,
   description,
-  image = '/og-default.png',
+  image = `/og-default.png${v}`,
   imageAlt = `${AUTHOR} — ${AUTHOR_ROLE}`,
   type = 'website',
 } = Astro.props
@@ -63,15 +67,15 @@ const jsonLd =
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="theme-color" content={THEME_COLOR} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/svg+xml" href={`/favicon.svg${v}`} />
 <link
   rel="icon"
   type="image/x-icon"
-  href="/favicon.ico"
+  href={`/favicon.ico${v}`}
   sizes="16x16 32x32 48x48"
 />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
+<link rel="apple-touch-icon" href={`/apple-touch-icon.png${v}`} />
+<link rel="manifest" href={`/site.webmanifest${v}`} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Sitemap + RSS discovery (lets feed readers auto-detect the feed) -->

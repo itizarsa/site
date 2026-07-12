@@ -19,6 +19,13 @@ export default defineConfig({
   },
 
   site: 'https://arshath.me',
+
+  // Serve every page at a canonical URL with no trailing slash
+  // (/articles/foo, not /articles/foo/) so canonical === og:url === the
+  // served URL, and internal links no longer redirect.
+  trailingSlash: 'never',
+  build: { format: 'file' },
+
   integrations: [mdx(), sitemap()],
 
   vite: {

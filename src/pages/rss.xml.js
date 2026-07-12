@@ -12,6 +12,8 @@ export async function GET(context) {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     site: context.site,
+    // Match the site's no-trailing-slash URLs (default is true).
+    trailingSlash: false,
     // Namespaces for feed-reader artwork (Feedly/webfeeds) and per-item images.
     xmlns: {
       webfeeds: 'http://webfeeds.org/rss/1.0',
@@ -29,7 +31,7 @@ export async function GET(context) {
       const image = `${site}og/${post.id}.png`
       return {
         ...post.data,
-        link: `/articles/${post.id}/`,
+        link: `/articles/${post.id}`,
         // Per-item artwork so feed displays show the article's preview image.
         enclosure: { url: image, type: 'image/png', length: 0 },
         customData: `<media:content medium="image" url="${image}" />`,

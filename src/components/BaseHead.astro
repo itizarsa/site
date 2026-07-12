@@ -24,7 +24,14 @@ interface Props {
   type?: 'website' | 'article'
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+// build.format: 'file' can leave a `.html` (or `/index.html`) suffix on
+// Astro.url — strip it so canonical/og:url match the clean, extensionless,
+// no-trailing-slash URL the host actually serves.
+let cleanPath = Astro.url.pathname.replace(/\.html$/, '')
+if (cleanPath.endsWith('/index')) cleanPath = cleanPath.slice(0, -6)
+if (cleanPath.length > 1 && cleanPath.endsWith('/'))
+  cleanPath = cleanPath.slice(0, -1)
+const canonicalURL = new URL(cleanPath || '/', Astro.site)
 
 const {
   title,
@@ -99,7 +106,7 @@ const jsonLd =
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content={SITE_LOCALE} />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={imageURL} />
@@ -111,7 +118,7 @@ const jsonLd =
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content={TWITTER_HANDLE} />
 <meta name="twitter:creator" content={TWITTER_HANDLE} />
-<meta name="twitter:url" content={Astro.url} />
+<meta name="twitter:url" content={canonicalURL} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />

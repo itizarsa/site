@@ -4,6 +4,7 @@ import RootLayout from '../layouts/RootLayout.astro'
 import Container from '../components/Container.astro'
 import portraitImage from '../images/portrait.jpg'
 import SocialLink from '../components/about/SocialLink.astro'
+import Resume from '../components/home/Resume.astro'
 import BaseHead from '../components/BaseHead.astro'
 import { SOCIALS, EMAIL as email } from '../consts'
 ---
@@ -73,9 +74,7 @@ import { SOCIALS, EMAIL as email } from '../consts'
       </div>
       <div class="lg:pl-20">
         <ul role="list">
-          <SocialLink href={SOCIALS.x} icon={'x'}>
-            Follow on X
-          </SocialLink>
+          <SocialLink href={SOCIALS.x} icon={'x'}> Follow on X </SocialLink>
           <SocialLink href={SOCIALS.github} icon={'github'} class="mt-4">
             Follow on GitHub
           </SocialLink>
@@ -90,6 +89,9 @@ import { SOCIALS, EMAIL as email } from '../consts'
             {email}
           </SocialLink>
         </ul>
+        <div class="mt-8">
+          <Resume />
+        </div>
       </div>
     </div>
   </Container>

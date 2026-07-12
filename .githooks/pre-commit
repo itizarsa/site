@@ -1,0 +1,4 @@
+#!/bin/sh
+# Typecheck the project before every commit — this replaces the old CI lint
+# step (astro check). Bypass with `git commit --no-verify` if you must.
+npm run check

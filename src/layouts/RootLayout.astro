@@ -9,7 +9,11 @@ const { isHomePage = false } = Astro.props
 ---
 
 <!doctype html>
-<html lang="en" class="dark h-full antialiased" transition:animate="initial">
+<html
+  lang="en"
+  class="dark h-full antialiased bg-zinc-50 dark:bg-black"
+  transition:animate="initial"
+>
   <head>
     <slot name="head">
       <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />

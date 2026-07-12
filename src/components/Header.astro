@@ -2,8 +2,7 @@
 import Container from './Container.astro'
 import AvatarContainer from './header/AvatarContainer.astro'
 import Avatar from './header/Avatar.astro'
-import MobileNavigation from './header/MobileNavigation.astro'
-import DesktopNavigation from './header/DesktopNavigation.astro'
+import Navigation from './header/Navigation.astro'
 
 type Props = { isHomePage?: boolean }
 
@@ -68,7 +67,7 @@ const { isHomePage = false } = Astro.props
         position: 'var(--header-inner-position)',
       }}
     >
-      <div class="relative flex gap-4">
+      <div class="relative flex gap-2 sm:gap-4">
         <div class="flex flex-1">
           {
             !isHomePage && (
@@ -79,8 +78,7 @@ const { isHomePage = false } = Astro.props
           }
         </div>
         <div class="flex flex-1 justify-end md:justify-center">
-          <MobileNavigation class="pointer-events-auto md:hidden" />
-          <DesktopNavigation class="pointer-events-auto hidden md:block" />
+          <Navigation class="pointer-events-auto" />
         </div>
         <div class="flex justify-end md:flex-1"></div>
       </div>

@@ -96,7 +96,10 @@ function tree({ eyebrow, title, subtitle, tagline }: OgCard) {
   }
   children.push({
     type: 'div',
-    props: { style: { display: 'flex', flexDirection: 'column' }, children: block },
+    props: {
+      style: { display: 'flex', flexDirection: 'column' },
+      children: block,
+    },
   })
 
   // Footer: optional tagline on the left, domain on the right.

@@ -223,7 +223,9 @@ export default {
             marginBottom: theme('spacing.20'),
             borderTopWidth: '1px',
             borderColor: 'var(--tw-prose-hr)',
-            '@screen lg': {
+            // Tailwind v4 dropped the `@screen` directive; use the raw media
+            // query for the `lg` breakpoint (64rem) instead.
+            '@media (min-width: 64rem)': {
               marginLeft: `calc(${theme('spacing.12')} * -1)`,
               marginRight: `calc(${theme('spacing.12')} * -1)`,
             },

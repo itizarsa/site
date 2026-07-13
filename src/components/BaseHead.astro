@@ -81,6 +81,9 @@ const jsonLd =
   href={`/favicon.ico${v}`}
   sizes="16x16 32x32 48x48"
 />
+<!-- Explicit PNG icons for crawlers/readers that don't parse SVG or .ico. -->
+<link rel="icon" type="image/png" sizes="192x192" href={`/icon-192.png${v}`} />
+<link rel="icon" type="image/png" sizes="512x512" href={`/icon-512.png${v}`} />
 <link rel="apple-touch-icon" href={`/apple-touch-icon.png${v}`} />
 <link rel="manifest" href={`/site.webmanifest${v}`} />
 <meta name="generator" content={Astro.generator} />

@@ -43,11 +43,12 @@ npm run build   # runs `astro check` then `astro build` → ./dist
 
 ## Deploy
 
-Deployed as a static site on **Cloudflare Pages**:
+Static site on **Cloudflare Pages** (direct upload), infra in `alchemy.run.ts`:
 
-- Build command: `npm run build`
-- Output directory: `dist`
-- Environment variable: `PUBLIC_EMAIL`
+```bash
+npm run deploy      # arshath.me (CI runs this on every push to main)
+npm run deploy:v1   # v1.arshath.me, from the v1 branch (manual)
+```
 
 ## Tech
 

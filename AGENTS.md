@@ -13,15 +13,35 @@ deployed on **Cloudflare Pages**.
 ## Commands
 
 - `npm run dev` — local dev server.
-- `npm run build` — `astro check` then `astro build` (what Cloudflare runs).
+- `npm run build` — `astro check` then `astro build`.
 - `npm run check` — typecheck only (`astro check`).
 - `npm run fmt` — format with Prettier.
+
+## Deploy
+
+Pages projects, custom domains and all `arshath.me` DNS this repo owns (apex +
+`v1` CNAMEs, Proton Mail MX/TXT/DKIM) live in `alchemy.run.ts` (Alchemy v2,
+stack `site`, stage `prod`). CI (`.github/workflows/deploy.yml`) deploys every
+push to `main` the same way `npm run deploy` does.
+
+- `npm run deploy` — build, `alchemy deploy`, upload `dist` to Pages project
+  `arshath-site` (arshath.me).
+- `npm run deploy:v1` — upload the `v1` branch as-is to `arshath-site-v1`
+  (v1.arshath.me).
+- Wrangler needs auth for the upload: `wrangler login`, or
+  `CLOUDFLARE_API_TOKEN=$(jq -r .oauth_token ~/.config/cloudflare/config/default.json)`
+  (the `cf` CLI's login). Set `CLOUDFLARE_ACCOUNT_ID=9e844c5a52252b9b8acf442810977400`.
+- Alchemy state is remote (Cloudflare state store `alchemy-state-store`), so
+  any machine with an `alchemy profile` login can deploy.
+- `v1` is static and not in CI: run `npm run deploy:v1` by hand after changing
+  that branch.
+- Never change mail record values in `alchemy.run.ts` unless mail is moving.
 
 ## Before committing
 
 A **pre-commit hook** (`.githooks/pre-commit`, wired via `core.hooksPath` in the
 `prepare` script) runs `npm run check`. Keep it green; bypass only with
-`git commit --no-verify`. This replaces the old CI lint (there is no CI).
+`git commit --no-verify`. CI only deploys; it does not lint.
 
 ## Formatting
 

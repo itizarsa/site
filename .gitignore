@@ -23,3 +23,8 @@ pnpm-debug.log*
 .unlighthouse
 
 .idea
+# alchemy scratch (bundles, logs) and deploy scratch
+.alchemy/
+.wrangler/
+.v1/
+

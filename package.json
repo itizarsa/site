@@ -10,7 +10,9 @@
     "astro": "astro",
     "check": "astro check",
     "fmt": "npx prettier --write . --plugin=prettier-plugin-astro",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "git config core.hooksPath .githooks || true",
+    "deploy": "npm run build && alchemy deploy --stage prod --yes && wrangler pages deploy dist --project-name arshath-site --branch main",
+    "deploy:v1": "git fetch origin v1 && rm -rf .v1 && mkdir .v1 && git archive origin/v1 | tar -x -C .v1 && wrangler pages deploy .v1 --project-name arshath-site-v1 --branch main"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.9",
@@ -26,11 +28,16 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@effect/platform-node": "4.2.1",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/typography": "^0.5.20",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "4.2.1",
     "prettier": "^3.9.5",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.8.0",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "wrangler": "^4.177.0"
   }
 }
